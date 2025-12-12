@@ -1,30 +1,68 @@
-# Paperfolio landing page
+# Portfolio (Next.js)
 
-*Automatically synced with your [v0.app](https://v0.app) deployments*
+Polished, data-driven personal site (CS student vibe) built with:
 
-[![Deployed on Vercel](https://img.shields.io/badge/Deployed%20on-Vercel-black?style=for-the-badge&logo=vercel)](https://vercel.com/helpinggeeks/v0-paperfolio-landing-page-w6)
-[![Built with v0](https://img.shields.io/badge/Built%20with-v0.app-black?style=for-the-badge)](https://v0.app/chat/IKJ21kToIah)
+- Next.js (App Router) + TypeScript
+- Tailwind CSS + shadcn/ui components
+- SEO: Metadata + OG image route + sitemap + robots + JSON-LD Person schema
+- Analytics: Vercel Web Analytics (production only)
 
-## Overview
+## Local development
 
-This repository will stay in sync with your deployed chats on [v0.app](https://v0.app).
-Any changes you make to your deployed app will be automatically pushed to this repository from [v0.app](https://v0.app).
+```bash
+pnpm install
+pnpm dev
+```
 
-## Deployment
+Open `http://localhost:3000`.
 
-Your project is live at:
+## Where to edit your content
 
-**[https://vercel.com/helpinggeeks/v0-paperfolio-landing-page-w6](https://vercel.com/helpinggeeks/v0-paperfolio-landing-page-w6)**
+All content lives in one file:
 
-## Build your app
+- `src/data/profile.ts`
 
-Continue building your app on:
+Replace the TODO placeholders like `<<<YOUR NAME>>>`, `<<<YOUR EMAIL>>>`, and `https://your-domain.com`.
 
-**[https://v0.app/chat/IKJ21kToIah](https://v0.app/chat/IKJ21kToIah)**
+### Projects
 
-## How It Works
+Projects live in `projects` inside `src/data/profile.ts` and support:
 
-1. Create and modify your project using [v0.app](https://v0.app)
-2. Deploy your chats from the v0 interface
-3. Changes are automatically pushed to this repository
-4. Vercel deploys the latest version from this repository
+- `title`, `oneLiner`, `description`
+- `techStack` (used for filtering on `/projects`)
+- `links` (`github`, `live`, `demo`, `writeup`)
+- optional `screenshots` (`{ src, alt }`)
+
+If you add screenshots, put the files in `public/` and reference them with a leading `/` (example: `/images/my-project.png`).
+
+### Resume
+
+- Replace `public/resume.pdf` with your actual resume.
+- Visit `/resume` for the embedded viewer + “Download PDF” button.
+
+## Deployment (Vercel)
+
+1. Push this repo to GitHub.
+2. In Vercel: **New Project** → import the repo.
+3. Deploy.
+4. Update `profile.website` in `src/data/profile.ts` to your real domain (important for sitemap + canonical URLs).
+
+### Custom domain
+
+In Vercel: Project → **Settings** → **Domains** → add your domain → follow the DNS prompts.
+
+### Enable analytics
+
+This project includes `@vercel/analytics` and only renders it in production.
+
+In Vercel: Project → **Analytics** → enable **Web Analytics** (if it’s not already enabled for the project/account).
+
+## How to fill this in
+
+Start here:
+
+1. Edit `src/data/profile.ts`:
+   - `profile.name`, `profile.email`, `profile.location`, `profile.website`
+   - replace the example `projects`, `experience`, and `education` entries
+2. Replace `public/resume.pdf`
+3. Optional: add screenshots under `public/` and link them in `projects[].screenshots`
